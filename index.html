@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NPI - National Pharmaceutical Industries</title>
+  
+  <!-- Use a modern geometric sans-serif similar to Station Agro-Biotech -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css?v=9">
+  
+  <!-- GSAP, Lenis & Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+</head>
+<body class="smooth-scroll bg-teal">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ══════════ PRELOADER ══════════ -->
+  <div id="preloader">
+    <div class="preloader-bg"></div>
+    <div class="preloader-content">
+      <svg viewBox="0 0 100 100" class="preloader-motif">
+        <circle cx="50" cy="50" r="48" fill="none" stroke="#F0F0F0" stroke-width="1" stroke-dasharray="4 4" class="p-outer" />
+        <circle cx="50" cy="50" r="30" fill="none" stroke="#F0F0F0" stroke-width="2" class="p-inner" />
+      </svg>
+      <div class="preloader-logo">NPI</div>
+      <div class="preloader-percent">0%</div>
+      <div class="preloader-bar-wrap"><div class="preloader-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════ WEBGL BACKGROUND ══════════ -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- ══════════ MAGNETIC CURSOR ══════════ -->
+  <div id="cursor-dot"></div>
+
+  <!-- ══════════ PILL HEADER ══════════ -->
+  <header class="pill-header fade-up">
+    <a href="#home" class="logo">NPI</a>
+    <button class="menu-btn magnetic-btn" type="button" aria-label="Open navigation menu">
+      <span>Menu</span>
+      <div class="burger"></div>
+    </button>
+  </header>
+
+  <!-- ══════════ FULLSCREEN MENU OVERLAY ══════════ -->
+  <nav class="menu-overlay" aria-label="Primary navigation">
+    <button class="menu-close magnetic-btn" type="button" aria-label="Close navigation menu">Close x</button>
+    <div class="menu-links">
+      <div class="stagger-line"><a href="#home">Home</a></div>
+      <div class="stagger-line"><a href="#about">About NPI</a></div>
+      <div class="stagger-line"><a href="#capabilities">Capabilities</a></div>
+      <div class="stagger-line"><a href="#journey">Journey</a></div>
+      <div class="stagger-line"><a href="#leadership">Leadership</a></div>
+      <div class="stagger-line"><a href="#contact">Contact</a></div>
+    </div>
+  </nav>
+
+  <main>
+    
+    <!-- ══════════ HERO SECTION (TEAL) ══════════ -->
+    <section class="hero-section" id="home" data-bgcolor="teal">
+      <div class="container hero-container">
+        <h1 class="hero-title">
+          <div class="stagger-line"><span>Transforming</span></div>
+          <div class="stagger-line"><span>Science into</span></div>
+          <div class="stagger-line"><span class="text-gold">Solutions</span></div>
+        </h1>
+        <div class="hero-bottom fade-up">
+          <p class="hero-desc">Oman's first pharmaceutical formulations manufacturer, operating from Rusayl Industrial Estate in Muscat.</p>
+          <div class="hero-badges" aria-label="NPI highlights">
+            <span>USFDA</span>
+            <span>EU-GMP</span>
+            <span>ISO 9001:2015</span>
+          </div>
+          <div class="scroll-down">Scroll <span class="arrow">down</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ ABOUT SECTION (LIGHT) ══════════ -->
+    <section class="about-section" id="about" data-bgcolor="light">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-left">
+            <h2 class="section-title">
+              <div class="stagger-line"><span>A legacy of</span></div>
+              <div class="stagger-line"><span>excellence in</span></div>
+              <div class="stagger-line"><span>manufacturing.</span></div>
+            </h2>
+          </div>
+          <div class="about-right fade-up">
+            <p>Founded in 1999 and in operation since 2001, NPI has evolved from a domestic pharmaceutical supplier into a global healthcare partner. With USFDA and EU-GMP accreditation and ISO 9001:2015 certification, every formulation is built around quality, compliance, and access.</p>
+            <a href="#journey" class="btn-primary magnetic-btn">Discover Our Story</a>
+          </div>
+        </div>
+        <div class="facts-grid fade-up" aria-label="NPI verified facts">
+          <div class="fact-card">
+            <strong>2001</strong>
+            <span>Operations began in Oman</span>
+          </div>
+          <div class="fact-card">
+            <strong>Rusayl</strong>
+            <span>Industrial Estate, Muscat</span>
+          </div>
+          <div class="fact-card">
+            <strong>USFDA + EU-GMP</strong>
+            <span>Accredited manufacturing</span>
+          </div>
+          <div class="fact-card">
+            <strong>ISO 9001:2015</strong>
+            <span>Certified quality system</span>
+          </div>
+        </div>
+        
+        <div class="image-reveal parallax-wrap mt-20">
+          <img src="assets/hero.png" alt="NPI Facility" class="parallax-img">
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PINNED NARRATIVE SEQUENCE (NAVY) ══════════ -->
+    <section class="pinned-sequence" id="pinned-sequence" data-bgcolor="navy">
+      <div class="pinned-container">
+        
+        <!-- Rotating SVG Motif (Abstract Molecular/Pill representation) -->
+        <div class="motif-wrap">
+          <svg viewBox="0 0 100 100" class="motif-svg">
+            <circle cx="50" cy="50" r="48" fill="none" stroke="#A68D5F" stroke-width="1" stroke-dasharray="4 4" class="motif-outer" />
+            <circle cx="50" cy="50" r="30" fill="none" stroke="#A68D5F" stroke-width="2" class="motif-inner" />
+            <circle cx="50" cy="50" r="10" fill="#A68D5F" class="motif-core" />
+          </svg>
+        </div>
+
+        <!-- Cycling Keywords -->
+        <div class="cycling-words">
+          <h2 class="cycle-word" id="word-1">Discovery</h2>
+          <h2 class="cycle-word" id="word-2">Integrity</h2>
+        </div>
+        <div class="pin-caption">Quality medicines. Global standards. Made in Oman.</div>
+        
+      </div>
+    </section>
+
+    <!-- ══════════ CAPABILITIES SECTION (LIGHT) ══════════ -->
+    <section class="capabilities-section" id="capabilities" data-bgcolor="light">
+      <div class="container">
+        
+        <div class="cap-header text-center mb-10">
+          <span class="eyebrow fade-up text-gold">Capabilities</span>
+          <h2 class="section-title">
+            <div class="stagger-line"><span>Full-Spectrum</span></div>
+            <div class="stagger-line"><span>Production</span></div>
+          </h2>
+        </div>
+
+        <!-- Alternating Block 1 -->
+        <div class="cap-block left-align">
+          <div class="cap-img-wrap image-reveal parallax-wrap">
+            <img src="assets/lab.png" alt="Oral Solid Dosage" class="parallax-img">
+          </div>
+          <div class="cap-text fade-up">
+            <h3 class="cap-title">Oral Solid Dosage</h3>
+            <p>High-speed tablet compression and capsule filling lines supporting cardiovascular, antidiabetic, anti-infective, gastrointestinal, CNS, and related therapeutic categories.</p>
+            <a href="https://npioman.om/" class="link-arrow">View Details -></a>
+          </div>
+        </div>
+
+        <!-- Alternating Block 2 -->
+        <div class="cap-block right-align mt-10">
+          <div class="cap-text fade-up">
+            <h3 class="cap-title">Oral Pharmaceutical Products</h3>
+            <p>NPI's quality policy focuses on manufacturing, sales, and distribution of oral pharmaceutical products in a safe, efficacious, cost-effective, and consistent manner.</p>
+            <a href="https://npioman.om/" class="link-arrow">View Details -></a>
+          </div>
+          <div class="cap-img-wrap image-reveal parallax-wrap">
+            <img src="assets/hero.png" alt="NPI pharmaceutical manufacturing facility" class="parallax-img">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════ MILESTONES (NAVY) ══════════ -->
+    <section class="timeline-section" id="journey" data-bgcolor="navy">
+      <div class="container">
+        <div class="cap-header text-center mb-10">
+          <span class="eyebrow fade-up text-gold">History</span>
+          <h2 class="section-title">
+            <div class="stagger-line"><span>Our Journey</span></div>
+          </h2>
+        </div>
+
+        <div class="timeline-container fade-up">
+          <div class="timeline-line-wrap"><div class="timeline-line"></div></div>
+          
+          <div class="timeline-event">
+            <div class="timeline-year text-gold">1999</div>
+            <div class="timeline-content">
+              <h3>Foundation</h3>
+              <p>Established as Oman's first pharmaceutical manufacturing facility.</p>
+            </div>
+          </div>
+          
+          <div class="timeline-event">
+            <div class="timeline-year text-gold">2001</div>
+            <div class="timeline-content">
+              <h3>Operations Begin</h3>
+              <p>Manufacturing operations began at Rusayl Industrial Estate in Muscat.</p>
+            </div>
+          </div>
+          
+          <div class="timeline-event">
+            <div class="timeline-year text-gold">Today</div>
+            <div class="timeline-content">
+              <h3>Global Standards</h3>
+              <p>USFDA and EU-GMP accredited, ISO 9001:2015 certified, and active across GCC, MENA, Africa, CIS, South East Asia, Europe, the UK, and the USA.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ LEADERSHIP (LIGHT) ══════════ -->
+    <section class="leadership-section" id="leadership" data-bgcolor="light">
+      <div class="container">
+        <div class="cap-header text-center mb-10">
+          <span class="eyebrow fade-up text-gold">Leadership</span>
+          <h2 class="section-title">
+            <div class="stagger-line"><span>Executive Team</span></div>
+          </h2>
+        </div>
+
+        <div class="leadership-grid">
+          <a href="bio-ali.html" class="leader-card magnetic-btn fade-up">
+            <div class="img-wrap"><img src="assets/rd.jpg" alt="Ali Ahmed Nasser Al Rawahi"></div>
+            <h3>Ph. Ali Ahmed Nasser Al Rawahi</h3>
+            <p>Board Director</p>
+          </a>
+          <a href="bio-rashid.html" class="leader-card magnetic-btn fade-up" style="transition-delay: 0.1s;">
+            <div class="img-wrap"><img src="assets/md.jpg" alt="Rashid Saleem Al Aghbari"></div>
+            <h3>Rashid Saleem Al Aghbari</h3>
+            <p>Chairman</p>
+          </a>
+          <a href="bio-amal.html" class="leader-card magnetic-btn fade-up" style="transition-delay: 0.2s;">
+            <div class="img-wrap"><img src="assets/gm.jpg" alt="Amal Suhail Salim Bahwan"></div>
+            <h3>Amal Suhail Salim Bahwan</h3>
+            <p>Vice Chairperson</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ FOOTER (NAVY) ══════════ -->
+    <footer class="site-footer" id="contact" data-bgcolor="navy">
+      <div class="container">
+        <div class="footer-top">
+          <h2 class="footer-headline">
+            <div class="stagger-line"><span>Partner with</span></div>
+            <div class="stagger-line"><span class="text-gold">NPI Oman.</span></div>
+          </h2>
+          <a href="mailto:info@npioman.om" class="btn-primary magnetic-btn mt-5">Contact Us</a>
+        </div>
+        <div class="footer-bottom mt-10">
+          <div class="logo">NPI</div>
+          <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#capabilities">Capabilities</a>
+            <a href="https://npioman.om/">Official Site</a>
+          </div>
+          <div class="copyright">&copy; 2026 NPI concept site. Contact: +968-24449070/80/90</div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="main.js?v=9"></script>
+</body>
+</html>

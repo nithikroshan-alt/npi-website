@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. Ali Al Rawahi - NPI Oman</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: #070a14; color: white; overflow-x: hidden; }
+  .bio-page { min-height: 100vh; display: flex; align-items: center; padding: 100px 5%; position: relative; }
+  .bio-bg { position: absolute; inset: 0; opacity: 0.1; background: url('assets/hero.png') center/cover; filter: grayscale(1) blur(20px); z-index: -1; }
+  .bio-container { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; max-width: 1200px; margin: 0 auto; align-items: center; }
+  .bio-image { position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+  .bio-image img { width: 100%; display: block; filter: grayscale(0.2); }
+  .bio-content { opacity: 0; transform: translateY(30px); }
+  .bio-tag { font-family: 'JetBrains Mono'; color: var(--c-gold); font-size: 0.8rem; letter-spacing: 0.2em; margin-bottom: 1rem; display: block; }
+  .bio-name { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 0.5rem; letter-spacing: -0.04em; }
+  .bio-role { font-size: 1.2rem; color: rgba(255,255,255,0.6); margin-bottom: 2.5rem; font-weight: 500; }
+  .bio-text { font-size: 1.1rem; line-height: 1.8; color: rgba(255,255,255,0.8); margin-bottom: 2rem; }
+  .bio-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; }
+  .bs-item strong { display: block; font-size: 1.5rem; color: var(--c-gold); margin-bottom: 5px; }
+  .bs-item span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); }
+  .back-link { position: fixed; top: 40px; left: 40px; color: white; text-decoration: none; font-family: 'JetBrains Mono'; font-size: 0.8rem; z-index: 10; display: flex; align-items: center; gap: 10px; transition: color 0.3s; }
+  .back-link:hover { color: var(--c-gold); }
+  @media (max-width: 800px) {
+    .bio-page { padding: 110px 24px 56px; }
+    .bio-container { grid-template-columns: 1fr; gap: 36px; }
+    .back-link { top: 28px; left: 24px; }
+    .bio-stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back-link">&lt;- BACK TO PLATFORM</a>
+
+<div class="bio-page">
+  <div class="bio-bg"></div>
+  <div class="bio-container">
+    <div class="bio-image" id="bio-img">
+      <img src="assets/rd.jpg" alt="Ali Al Rawahi">
+    </div>
+    <div class="bio-content" id="bio-content">
+      <span class="bio-tag">BOARD DIRECTOR</span>
+      <h1 class="bio-name">Ph. Ali Ahmed <br> Nasser Al Rawahi</h1>
+      <p class="bio-role">Director, National Pharmaceutical Industries</p>
+      <div class="bio-text">
+        <p>Ph. Ali Al Rawahi brings extensive pharmaceutical expertise to the NPI board. As a recognized leader in the Omani pharmaceutical sector, he focuses on ensuring that NPI's manufacturing facilities remain at the cutting edge of global compliance and innovation.</p>
+        <p>His oversight of regulatory affairs and strategic market entry has helped NPI achieve landmark certifications from the USFDA and EU-GMP, establishing the company as a trusted partner for international healthcare providers.</p>
+      </div>
+      <div class="bio-stats">
+        <div class="bs-item"><strong>PHARMA</strong><span>Subject Expert</span></div>
+        <div class="bs-item"><strong>GLOBAL</strong><span>Compliance Lead</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+  gsap.to('#bio-img', { opacity: 1, x: 0, duration: 1.2, ease: 'power4.out' });
+  gsap.to('#bio-content', { opacity: 1, y: 0, duration: 1.2, ease: 'power4.out', delay: 0.3 });
+</script>
+</body>
+</html>
